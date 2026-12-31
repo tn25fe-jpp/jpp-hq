@@ -2327,5 +2327,22 @@
             setInterval(() => { if (!bgm.paused || navigator.userActivation?.hasBeenActive) sync(); }, 500);
         })();
     </script>
+<script id="mobile-fit">
+(function () {
+    const fit = () => ['chapter-1', 'chapter-2'].forEach((id) => {
+        const chapter = document.getElementById(id);
+        const box = chapter && chapter.firstElementChild;
+        if (!box) return;
+        const css = getComputedStyle(chapter);
+        const room = chapter.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+        const ratio = Math.min(1, room / box.offsetHeight);
+        box.style.scale = window.innerWidth < 768 && ratio < 1 ? ratio.toFixed(3) : '';
+    });
+    const watcher = new ResizeObserver(fit);
+    document.querySelectorAll('#chapter-1, #chapter-2, #chapter-1 > :first-child, #chapter-2 > :first-child')
+        .forEach((el) => watcher.observe(el));
+    window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
