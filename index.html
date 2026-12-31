@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sandle">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jai Prathik Payaluga — Comic Book HQ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Comic Book & Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. THEME TOKENS: LIGHT / SANDLE (DEFAULT) / DARK
+           ========================================================= */
+        :root,
+        [data-theme="sandle"] {
+            --bg-page: #f4e4c1;
+            --bg-surface: #fbf2db;
+            --bg-panel: #fff9ea;
+            --bg-panel-alt: #f7e9c8;
+            --bg-nav: rgba(251, 242, 219, 0.94);
+            --ink-main: #141414;
+            --ink-muted: #3b3428;
+            --border-ink: #141414;
+            --shadow-ink: #141414;
+            --halftone-dot: rgba(20, 20, 20, 0.085);
+            --accent-red: #e62e2d;
+            --accent-yellow: #ffd21f;
+            --accent-blue: #1e73e8;
+            --accent-green: #22a06b;
+            --canvas-ray-1: rgba(230, 46, 45, 0.085);
+            --canvas-ray-2: rgba(20, 20, 20, 0.055);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f5f5f5;
+            --bg-surface: #ffffff;
+            --bg-panel: #ffffff;
+            --bg-panel-alt: #f0f2f5;
+            --bg-nav: rgba(255, 255, 255, 0.94);
+            --ink-main: #111111;
+            --ink-muted: #3f3f46;
+            --border-ink: #111111;
+            --shadow-ink: #111111;
+            --halftone-dot: rgba(17, 17, 17, 0.07);
+            --accent-red: #e62e2d;
+            --accent-yellow: #ffd21f;
+            --accent-blue: #1e73e8;
+            --accent-green: #22a06b;
+            --canvas-ray-1: rgba(230, 46, 45, 0.075);
+            --canvas-ray-2: rgba(17, 17, 17, 0.045);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0f1117;
+            --bg-surface: #171a23;
+            --bg-panel: #1c202b;
+            --bg-panel-alt: #242938;
+            --bg-nav: rgba(15, 17, 23, 0.94);
+            --ink-main: #f8f6f0;
+            --ink-muted: #c9cdd8;
+            --border-ink: #ffd21f;
+            --shadow-ink: #000000;
+            --halftone-dot: rgba(255, 210, 31, 0.07);
+            --accent-red: #ff3b3a;
+            --accent-yellow: #ffd21f;
+            --accent-blue: #3b8bff;
+            --accent-green: #27c281;
+            --canvas-ray-1: rgba(255, 59, 58, 0.1);
+            --canvas-ray-2: rgba(255, 210, 31, 0.055);
+        }
+
+        /* =========================================================
+           2. BASE & TYPOGRAPHY
+           ========================================================= */
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(var(--halftone-dot) 1.75px, transparent 1.75px);
+            background-size: 14px 14px;
+            color: var(--ink-main);
+            font-family: 'Comic Neue', cursive, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .font-comic-display {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.04em;
+        }
+
+        .font-comic-mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .border-3 {
+            border-width: 3px;
+        }
+
+        /* =========================================================
+           3. COMIC PANELS, PASTED-PAPER BUTTONS & STICKERS
+           ========================================================= */
+        .comic-panel {
+            position: relative;
+            background: var(--bg-panel);
+            border: 4px solid var(--border-ink);
+            border-radius: 10px;
+            box-shadow: 7px 7px 0 var(--shadow-ink);
+        }
+
+        .comic-panel-sm {
+            position: relative;
+            background: var(--bg-panel);
+            border: 3px solid var(--border-ink);
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 var(--shadow-ink);
+        }
+
+        .comic-caption-box {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: #111111;
+            border: 3px solid #111111;
+            box-shadow: 3px 3px 0 var(--shadow-ink);
+            padding: 0.2rem 0.65rem;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: var(--bg-panel);
+            border: 4px solid var(--border-ink);
+            border-radius: 22px;
+            padding: 1rem 1.4rem;
+            box-shadow: 6px 6px 0 var(--shadow-ink);
+        }
+
+        .tape-strip {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 82px;
+            height: 22px;
+            background: rgba(255, 232, 148, 0.78);
+            border: 2px solid rgba(20, 20, 20, 0.35);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .paper-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.06em;
+            padding: 0.45rem 1.1rem;
+            border: 3px solid #111111;
+            border-radius: 6px;
+            box-shadow: 4px 4px 0 var(--shadow-ink);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+            user-select: none;
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        .paper-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--shadow-ink);
+        }
+
+        .paper-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--shadow-ink);
+        }
+
+        .paper-btn-red { background: #e62e2d; color: #ffffff; }
+        .paper-btn-yellow { background: #ffd21f; color: #111111; }
+        .paper-btn-blue { background: #1e73e8; color: #ffffff; }
+        .paper-btn-green { background: #22a06b; color: #ffffff; }
+        .paper-btn-cream { background: #fff9ea; color: #111111; }
+
+        .video-tab-btn.is-active {
+            background: #ffd21f;
+            color: #111111;
+            transform: translate(-1px, -1px);
+        }
+
+        .skill-sticker {
+            display: inline-block;
+            background: #ffd21f;
+            color: #111111;
+            border: 2px solid #111111;
+            box-shadow: 2px 2px 0 #111111;
+            padding: 0.12rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transform: rotate(-1.5deg);
+        }
+
+        .skill-sticker:nth-child(even) {
+            background: #93c5fd;
+            transform: rotate(1.5deg);
+        }
+
+        .theme-switcher {
+            display: inline-flex;
+            border: 3px solid var(--border-ink);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 3px 3px 0 var(--shadow-ink);
+            background: var(--bg-panel);
+        }
+
+        .theme-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+            color: var(--ink-main);
+            background: transparent;
+            border: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .theme-btn.active {
+            background: var(--accent-yellow);
+            color: #111111;
+        }
+
+        /* =========================================================
+           4. PRELOADER
+           ========================================================= */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--bg-page);
+            background-image: radial-gradient(var(--halftone-dot) 2px, transparent 2px);
+            background-size: 14px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #preloader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           5. 460VH SCROLL-UNFOLDING COMIC TOUR
+           ========================================================= */
+        #tour-track {
+            position: relative;
+            height: 460vh;
+            width: 100%;
+        }
+
+        #tour-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #tour-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .tour-chapter {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5.5rem 1.25rem 4.5rem;
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+
+        .tour-chapter.is-interactive {
+            pointer-events: auto;
+        }
+
+        .ch3-card {
+            flex: 0 0 auto;
+            width: 295px;
+            background: #fff9ea;
+            color: #111111;
+            border: 4px solid #111111;
+            border-radius: 10px;
+            box-shadow: 6px 6px 0 #111111;
+            padding: 1.25rem;
+        }
+
+        .comic-door-left,
+        .comic-door-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background: var(--bg-panel-alt);
+            background-image: radial-gradient(var(--halftone-dot) 2px, transparent 2px);
+            background-size: 14px 14px;
+            border-color: var(--border-ink);
+            z-index: 15;
+            will-change: transform;
+        }
+
+        .comic-door-left {
+            left: 0;
+            border-right: 5px solid var(--border-ink);
+        }
+
+        .comic-door-right {
+            right: 0;
+            border-left: 5px solid var(--border-ink);
+        }
+
+        .rail-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 3px solid var(--border-ink);
+            background: var(--bg-panel);
+            color: var(--ink-main);
+            font-family: 'Bangers', cursive;
+            font-size: 1rem;
+            box-shadow: 3px 3px 0 var(--shadow-ink);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .rail-dot.active {
+            background: var(--accent-yellow);
+            color: #111111;
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           6. APPLE WATCH STYLE COMIC HONEYCOMB PHOTOS
+           ========================================================= */
+        #photos-honeycomb-viewport {
+            position: relative;
+            width: 100%;
+            height: clamp(440px, 70vh, 560px);
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            background-color: var(--bg-panel-alt);
+            background-image:
+                radial-gradient(var(--halftone-dot) 2px, transparent 2px);
+            background-size: 14px 14px;
+        }
+
+        #photos-honeycomb-viewport.is-dragging {
+            cursor: grabbing;
+        }
+
+        @media (min-width: 768px) {
+            #photos-honeycomb-viewport {
+                height: clamp(600px, 85vh, 860px);
+            }
+        }
+
+        @media (max-height: 540px) and (orientation: landscape) {
+            #photos-honeycomb-viewport {
+                height: 85vh;
+            }
+        }
+
+        #photos-honeycomb-stage {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .comic-hex-bubble {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 9999px;
+            border: 4px solid var(--border-ink);
+            box-shadow: 5px 5px 0 var(--shadow-ink);
+            overflow: hidden;
+            background: #141414;
+            pointer-events: auto;
+            cursor: pointer;
+            will-change: transform;
+            transition: box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .comic-hex-bubble::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+        }
+
+        .comic-hex-bubble:hover {
+            border-color: var(--accent-red);
+            box-shadow: 8px 8px 0 var(--shadow-ink);
+            z-index: 50 !important;
+        }
+
+        .comic-hex-bubble img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        /* =========================================================
+           7. MODALS & TOAST
+           ========================================================= */
+        .comic-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(10, 12, 16, 0.82);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .comic-modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .comic-modal-card {
+            animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            max-height: 92vh;
+            max-height: 92dvh;
+            overflow-y: auto;
+        }
+
+        /* =========================================================
+           8. MOBILE PORTRAIT & LANDSCAPE ORIENTATION TUNING
+           ========================================================= */
+        @media (max-width: 767px) and (orientation: portrait) {
+            .tour-chapter {
+                padding: 5.25rem 0.85rem 4.25rem;
+            }
+            #chapter-2 .comic-panel {
+                padding: 1rem 1.1rem;
+            }
+            #chapter-2 h2 {
+                font-size: 1.65rem;
+                margin-bottom: 0.4rem;
+            }
+            #chapter-2 p {
+                font-size: 0.86rem;
+                line-height: 1.4;
+            }
+            #chapter-2 .comic-panel-sm {
+                padding: 0.6rem;
+            }
+            #chapter-2 .comic-panel-sm .font-comic-display {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-height: 540px) and (orientation: landscape) {
+            .tour-chapter {
+                padding: 4.25rem 1rem 3.25rem;
+            }
+            #chapter-1 svg {
+                max-height: 115px;
+            }
+            #chapter-1 .speech-bubble {
+                padding: 0.5rem 1rem;
+                margin: 0.25rem 0;
+            }
+            #chapter-1 .speech-bubble p {
+                font-size: 0.9rem;
+            }
+            #chapter-1 .paper-btn {
+                font-size: 0.9rem;
+                padding: 0.35rem 0.85rem;
+            }
+            #chapter-2 > div {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem;
+            }
+            #chapter-2 .comic-panel {
+                padding: 0.85rem 1rem;
+            }
+            #chapter-2 h2 {
+                font-size: 1.45rem;
+                margin-bottom: 0.3rem;
+            }
+            #chapter-2 p {
+                font-size: 0.78rem;
+                line-height: 1.32;
+                margin-top: 0.35rem;
+            }
+            #chapter-2 .comic-panel-sm {
+                padding: 0.45rem;
+            }
+            #chapter-2 .comic-panel-sm .font-comic-display {
+                font-size: 1.5rem;
+            }
+            #chapter-2 .tape-strip,
+            #chapter-2 .border-t-2 {
+                display: none;
+            }
+            #ch3-aperture {
+                padding: 0.85rem 1rem;
+            }
+            .ch3-card {
+                width: 245px;
+                padding: 0.85rem;
+            }
+            .ch3-card h3 {
+                font-size: 1.45rem;
+            }
+            .ch3-card p {
+                font-size: 0.78rem;
+            }
+            .rail-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        #toast-box {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 1100;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        #toast-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         PRELOADER (WITH OFFICIAL JPP LOGO)
+         ========================================================= -->
+    <div id="preloader">
+        <div class="w-28 h-28 rounded-full border-4 border-[var(--border-ink)] shadow-[6px_6px_0_var(--shadow-ink)] overflow-hidden bg-[#0a0a0a] flex items-center justify-center mb-5">
+            <img src="assets/jpp-logo.jpg" alt="Jai Prathik Payaluga Logo" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hidden w-full h-full items-center justify-center font-comic-display text-4xl text-[#ffd21f]">JPP</div>
+        </div>
+        <div class="font-comic-display text-3xl sm:text-4xl tracking-wider mb-3">LOADING JPP COMIC HQ...</div>
+        <div class="w-60 h-5 border-3 border-[var(--border-ink)] bg-[var(--bg-panel)] rounded overflow-hidden shadow-[4px_4px_0_var(--shadow-ink)]">
+            <div id="preloader-bar" class="h-full bg-[#e62e2d] transition-all duration-100" style="width: 0%;"></div>
+        </div>
+        <div class="font-comic-mono text-xs font-bold mt-2"><span id="preloader-count">00</span>%</div>
+    </div>
+
+    <!-- =========================================================
+         FIXED TOP NAVIGATION BAR
+         ========================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b-4 border-[var(--border-ink)]" style="background: var(--bg-nav); backdrop-filter: blur(8px);">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+            <!-- Top-Left Official JPP Logo -->
+            <a href="#tour-track" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-full border-3 border-[var(--border-ink)] shadow-[2px_2px_0_var(--shadow-ink)] overflow-hidden bg-[#0a0a0a] flex items-center justify-center shrink-0">
+                    <img src="assets/jpp-logo.jpg" alt="JPP Logo" class="w-full h-full object-cover"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full items-center justify-center font-comic-display text-base text-[#ffd21f]">JPP</div>
+                </div>
+                <span class="font-comic-display text-xl sm:text-2xl tracking-wider leading-none group-hover:text-[#e62e2d] transition-colors">
+                    JPP HQ
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-4 font-comic-mono text-xs font-bold uppercase">
+                <a href="#payaluga" class="hover:text-[#e62e2d] transition-colors">Payaluga</a>
+                <a href="#photos" class="hover:text-[#e62e2d] transition-colors">Photos</a>
+                <a href="#posters" class="hover:text-[#e62e2d] transition-colors">Posters</a>
+                <a href="#videos" class="hover:text-[#e62e2d] transition-colors">Videos</a>
+                <a href="#assets" class="hover:text-[#e62e2d] transition-colors">Assets</a>
+                <a href="#announcements" class="hover:text-[#e62e2d] transition-colors">Updates</a>
+                <a href="#features" class="hover:text-[#e62e2d] transition-colors">Features</a>
+            </nav>
+
+            <!-- Right Controls: Theme Switcher + Play Intro + Mobile Menu -->
+            <div class="flex items-center gap-2">
+                <div class="hidden sm:inline-flex theme-switcher" role="group" aria-label="Theme Switcher">
+                    <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">LIGHT</button>
+                    <button type="button" class="theme-btn active" data-set-theme="sandle" onclick="setTheme('sandle')">SANDLE</button>
+                    <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">DARK</button>
+                </div>
+
+                <button type="button" onclick="openIntroVideoModal()" class="paper-btn paper-btn-red text-xs sm:text-sm !py-1.5 !px-3">
+                    ▶ PLAY INTRO
+                </button>
+
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden paper-btn paper-btn-yellow text-xs !py-1.5 !px-2.5" aria-label="Toggle Menu">
+                    MENU
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t-4 border-[var(--border-ink)] px-4 py-4" style="background: var(--bg-surface);">
+            <div class="grid grid-cols-2 gap-2 mb-4 font-comic-mono text-xs font-bold uppercase">
+                <a href="#payaluga" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Payaluga</a>
+                <a href="#photos" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Photos</a>
+                <a href="#posters" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Posters</a>
+                <a href="#videos" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Videos</a>
+                <a href="#assets" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Assets</a>
+                <a href="#announcements" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center">Updates</a>
+                <a href="#features" onclick="toggleMobileMenu()" class="comic-panel-sm px-3 py-2 text-center col-span-2">Features</a>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+                <span class="font-comic-mono text-xs font-bold">THEME:</span>
+                <div class="theme-switcher">
+                    <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">LIGHT</button>
+                    <button type="button" class="theme-btn active" data-set-theme="sandle" onclick="setTheme('sandle')">SANDLE</button>
+                    <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">DARK</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         460VH SCROLL-UNFOLDING COMIC TOUR
+         ========================================================= -->
+    <section id="tour-track" aria-label="Comic Book Intro Tour">
+        <div id="tour-stage">
+            <canvas id="tour-canvas"></canvas>
+
+            <!-- Top-Right Tour Controls -->
+            <div class="absolute top-20 right-3 sm:right-6 z-30 flex items-center gap-2">
+                <button id="autoplay-btn" type="button" onclick="toggleAutoPlay()" class="paper-btn paper-btn-yellow text-xs !py-1.5 !px-3">
+                    AUTO-UNFOLD
+                </button>
+                <a href="#payaluga" onclick="stopAutoPlay()" class="paper-btn paper-btn-cream text-xs !py-1.5 !px-3">
+                    SKIP TO HQ ↓
+                </a>
+            </div>
+
+            <!-- CHAPTER 01: ARCHED COMIC COVER -->
+            <div id="chapter-1" class="tour-chapter is-interactive">
+                <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center">
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">ISSUE #01 • OFFICIAL COLLECTOR'S EDITION</span>
+
+                    <!-- Arched Comic-Book Masthead -->
+                    <svg viewBox="0 0 1100 220" class="w-full max-w-3xl h-auto overflow-visible drop-shadow-[6px_6px_0_var(--shadow-ink)]" aria-label="Jai Prathik Payaluga">
+                        <defs>
+                            <path id="jpp-arch-path" d="M 45,195 Q 550,25 1055,195" fill="none" />
+                        </defs>
+                        <text font-family="Bangers, cursive" font-size="94" letter-spacing="4" fill="#ffd21f" stroke="#111111" stroke-width="14" paint-order="stroke">
+                            <textPath href="#jpp-arch-path" startOffset="50%" text-anchor="middle">JAI PRATHIK PAYALUGA</textPath>
+                        </text>
+                        <text font-family="Bangers, cursive" font-size="94" letter-spacing="4" fill="#e62e2d" stroke="#111111" stroke-width="6" paint-order="stroke">
+                            <textPath href="#jpp-arch-path" startOffset="50%" text-anchor="middle">JAI PRATHIK PAYALUGA</textPath>
+                        </text>
+                    </svg>
+
+                    <!-- Prathik [GL] Speech Bubble -->
+                    <div class="speech-bubble max-w-2xl mx-auto my-4">
+                        <p class="font-comic-display text-xl sm:text-2xl md:text-3xl tracking-wide leading-snug">
+                            "Eli Kaanjaalum Paravailla, Eli Oda Pulu Yen Da Kaayanum?"
+                        </p>
+                        <div class="font-comic-mono text-xs font-bold mt-1 text-[#e62e2d]">~ PRATHIK [GL]</div>
+                    </div>
+
+                    <!-- Cover CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                        <button type="button" onclick="openIntroVideoModal()" class="paper-btn paper-btn-red text-base sm:text-lg">
+                            ▶ PLAY INTRO (1:1)
+                        </button>
+                        <button type="button" onclick="scrollToChapter(1)" class="paper-btn paper-btn-yellow text-base sm:text-lg">
+                            SCROLL TO UNFOLD ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 02: ORIGIN STORY & SQUAD POWER METER (ORIGINAL COMIC SPREAD) -->
+            <div id="chapter-2" class="tour-chapter" style="opacity: 0;">
+                <div class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 items-stretch">
+                    <!-- Left Panel: Chapter 01 Origin Story -->
+                    <div class="comic-panel p-6 sm:p-7 flex flex-col justify-between md:-rotate-1">
+                        <div class="tape-strip"></div>
+                        <div>
+                            <span class="comic-caption-box text-xs mb-3">CHAPTER 01 • ORIGIN STORY</span>
+                            <h2 class="font-comic-display text-4xl sm:text-5xl tracking-wider leading-none mb-3">
+                                THE ACCIDENTAL LEGEND!
+                            </h2>
+                            <p class="text-sm sm:text-base font-bold leading-relaxed" style="color: var(--ink-muted);">
+                                <span class="px-1.5 py-0.5 bg-[#1e73e8] text-white border-2 border-[#111] rounded font-comic-mono text-xs sm:text-sm">Anbu Pravin</span>
+                                was testing a billing app at home and typed
+                                <span class="px-1.5 py-0.5 bg-[#ffd21f] text-[#111] border-2 border-[#111] rounded font-comic-mono text-xs sm:text-sm">"Jai Prathik Payaluga"</span>
+                                as the shop name—then forgot to change it and demoed it live in front of the entire seminar while
+                                <span class="px-1.5 py-0.5 bg-[#e62e2d] text-white border-2 border-[#111] rounded font-comic-mono text-xs sm:text-sm">Jai Prathik</span>
+                                had nothing to do with it!
+                            </p>
+                            <p class="text-sm sm:text-base font-bold leading-relaxed mt-3" style="color: var(--ink-muted);">
+                                The entire class—including
+                                <span class="underline decoration-2 decoration-[#e62e2d] font-extrabold" style="color: var(--ink-main);">Ram Kumar sir</span>—burst
+                                out laughing, accidentally giving the lead to the brotherhood of JPP.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t-2 border-dashed border-[var(--border-ink)] flex items-center justify-between gap-2 font-comic-mono text-[11px] font-bold">
+                            <span class="text-[#e62e2d]">ORIGIN: SEMINAR HALL</span>
+                            <span class="opacity-80">NO REGRETS</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Squad Power Meter (2x2 Four-Square Cards) -->
+                    <div class="comic-panel p-6 sm:p-7 flex flex-col justify-between md:rotate-1">
+                        <div class="tape-strip"></div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="comic-caption-box text-xs">SQUAD POWER METER</span>
+                                <span class="font-comic-mono text-[11px] font-bold text-[#e62e2d]">MAXED OUT</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 mt-1">
+                                <div class="comic-panel-sm p-3.5 sm:p-4 text-center flex flex-col items-center justify-center aspect-[4/3]" style="background: var(--bg-panel-alt);">
+                                    <div class="font-comic-display text-4xl sm:text-5xl text-[#e62e2d] leading-none">11</div>
+                                    <div class="font-comic-mono text-[11px] font-bold uppercase mt-1.5">PAYALUGA</div>
+                                </div>
+                                <div class="comic-panel-sm p-3.5 sm:p-4 text-center flex flex-col items-center justify-center aspect-[4/3]" style="background: var(--bg-panel-alt);">
+                                    <div class="font-comic-display text-3xl sm:text-4xl text-[#1e73e8] leading-none">SINCE 2025</div>
+                                    <div class="font-comic-mono text-[11px] font-bold uppercase mt-1.5">SLOT A</div>
+                                </div>
+                                <div class="comic-panel-sm p-3.5 sm:p-4 text-center flex flex-col items-center justify-center aspect-[4/3]" style="background: var(--bg-panel-alt);">
+                                    <div class="font-comic-display text-4xl sm:text-5xl text-[#22a06b] leading-none">100%</div>
+                                    <div class="font-comic-mono text-[11px] font-bold uppercase mt-1.5">CLUTCH POWER</div>
+                                </div>
+                                <div class="comic-panel-sm p-3.5 sm:p-4 text-center flex flex-col items-center justify-center aspect-[4/3]" style="background: var(--bg-panel-alt);">
+                                    <div class="font-comic-display text-4xl sm:text-5xl text-[#d97706] leading-none">BIG 3</div>
+                                    <div class="font-comic-mono text-[11px] font-bold uppercase mt-1.5">CORE TRIO</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t-2 border-dashed border-[var(--border-ink)]">
+                            <div class="flex items-center justify-between font-comic-mono text-[10px] font-bold mb-1.5">
+                                <span>SQUAD ENERGY</span>
+                                <span class="text-[#22a06b]">OVER 9000</span>
+                            </div>
+                            <div class="w-full h-3 border-2 border-[var(--border-ink)] rounded overflow-hidden bg-[var(--bg-surface)]">
+                                <div class="h-full w-full bg-gradient-to-r from-[#e62e2d] via-[#ffd21f] to-[#22a06b]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 03: APERTURE HORIZONTAL STRIP -->
+            <div id="chapter-3" class="tour-chapter" style="opacity: 0;">
+                <div id="ch3-aperture" class="comic-panel w-full max-w-5xl mx-auto p-5 sm:p-7 overflow-hidden" style="background: var(--bg-panel-alt);">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="comic-caption-box text-xs sm:text-sm">PAGE 03 • INSIDE THE JPP UNIVERSE</span>
+                        <span class="font-comic-mono text-xs font-bold opacity-80">SCROLL TO SCRUB →</span>
+                    </div>
+                    <div class="overflow-hidden py-2 px-1">
+                        <div id="ch3-track" class="flex gap-5 will-change-transform pl-1 pr-6">
+                            <div class="ch3-card">
+                                <div class="font-comic-mono text-xs font-bold text-[#e62e2d] mb-1">SECTION 01</div>
+                                <h3 class="font-comic-display text-3xl tracking-wider mb-2">THE 11 PAYALUGA</h3>
+                                <p class="text-sm font-bold text-[#333] leading-snug">
+                                    Led by The Big 3 (Jai Prathik, Anbu Pravin &amp; Vinay) plus 8 clutch squad legends—each with custom comic skill stickers.
+                                </p>
+                            </div>
+                            <div class="ch3-card">
+                                <div class="font-comic-mono text-xs font-bold text-[#1e73e8] mb-1">SECTION 02</div>
+                                <h3 class="font-comic-display text-3xl tracking-wider mb-2">PHOTOS COLLAGE</h3>
+                                <p class="text-sm font-bold text-[#333] leading-snug">
+                                    A clustered Polaroid scrapbook board—hover to pop photos forward, shuffle the layout, or open any shot uncropped.
+                                </p>
+                            </div>
+                            <div class="ch3-card">
+                                <div class="font-comic-mono text-xs font-bold text-[#22a06b] mb-1">SECTION 03</div>
+                                <h3 class="font-comic-display text-3xl tracking-wider mb-2">POSTERS &amp; VIDEOS</h3>
+                                <p class="text-sm font-bold text-[#333] leading-snug">
+                                    Featuring The Big 3 Ryoiki Tenkai poster, Kirkycraft v2.21 SMP server, JPP: RECLAIM trailer, Edits &amp; Camera Recorded clips.
+                                </p>
+                            </div>
+                            <div class="ch3-card">
+                                <div class="font-comic-mono text-xs font-bold text-[#d97706] mb-1">SECTION 04</div>
+                                <h3 class="font-comic-display text-3xl tracking-wider mb-2">ASSETS &amp; UPDATES</h3>
+                                <p class="text-sm font-bold text-[#333] leading-snug">
+                                    Download the official JPP Logo &amp; Seal directly, check pinned squad announcements, and toggle Light, Sandle, or Dark mode.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 04: SPLIT COMIC DOORS INTO HQ -->
+            <div id="chapter-4" class="tour-chapter" style="opacity: 0;">
+                <div id="ch4-door-left" class="comic-door-left"></div>
+                <div id="ch4-door-right" class="comic-door-right"></div>
+                <div id="ch4-badge" class="relative z-20 comic-panel px-7 py-5 text-center">
+                    <div class="font-comic-mono text-xs font-bold text-[#e62e2d] mb-1">PAGE 04 • ENTERING</div>
+                    <div class="font-comic-display text-4xl sm:text-5xl tracking-wider">WELCOME TO JPP HQ</div>
+                </div>
+            </div>
+
+            <!-- Bottom Chapter Navigation Rail -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+                <button type="button" class="rail-dot active" onclick="scrollToChapter(0)" aria-label="Chapter 1">01</button>
+                <button type="button" class="rail-dot" onclick="scrollToChapter(1)" aria-label="Chapter 2">02</button>
+                <button type="button" class="rail-dot" onclick="scrollToChapter(2)" aria-label="Chapter 3">03</button>
+                <button type="button" class="rail-dot" onclick="scrollToChapter(3)" aria-label="Chapter 4">04</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN COMIC BOOK HQ CONTENT
+         ========================================================= -->
+    <main id="hq-main" class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-24 pt-10">
+
+        <!-- SECTION 1: THE 11 PAYALUGA -->
+        <section id="payaluga" class="scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">SQUAD ROSTER • 11 MEMBERS</span>
+                    <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">THE PAYALUGA</h2>
+                </div>
+                <p class="font-comic-mono text-xs font-bold opacity-80">CLICK ANY CARD TO OPEN FULL DOSSIER</p>
+            </div>
+
+            <div class="mb-4 font-comic-mono text-xs font-bold uppercase tracking-widest text-[#e62e2d]">★ THE BIG 3</div>
+            <div id="big3-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10"></div>
+
+            <div class="mb-4 font-comic-mono text-xs font-bold uppercase tracking-widest opacity-80">★ THE SQUAD (ALPHABETICAL)</div>
+            <div id="squad-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- SECTION 2: APPLE WATCH STYLE COMIC HONEYCOMB PHOTOS -->
+        <section id="photos" class="scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">MEMORY VAULT</span>
+                    <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">PHOTOS</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="centerHoneycomb()" class="paper-btn paper-btn-cream text-sm">
+                        CENTER
+                    </button>
+                    <button type="button" onclick="shuffleCollage()" class="paper-btn paper-btn-yellow text-sm">
+                        SHUFFLE
+                    </button>
+                    <button type="button" onclick="document.getElementById('photos-file-input').click()" class="paper-btn paper-btn-blue text-sm">
+                        LOAD PHOTOS (ZIP)
+                    </button>
+                    <input type="file" id="photos-file-input" accept="image/*" multiple class="hidden" onchange="handlePhotosUpload(event)">
+                </div>
+            </div>
+            <div class="comic-panel p-2 sm:p-3">
+                <div id="photos-honeycomb-viewport" aria-label="Interactive Comic Honeycomb Photo Collage">
+                    <div id="photos-honeycomb-stage"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: OFFICIAL POSTERS -->
+        <section id="posters" class="scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">COLLECTOR'S WALL</span>
+                    <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">OFFICIAL POSTERS</h2>
+                </div>
+                <p class="font-comic-mono text-xs font-bold opacity-80">CLICK ANY POSTER TO INSPECT FULL SIZE</p>
+            </div>
+            <div id="posters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+            <input type="file" id="poster-file-input" accept="image/*" class="hidden" onchange="handlePosterUpload(event)">
+        </section>
+
+        <!-- SECTION 4: VIDEOS & REELS (FEATURED TRAILER + EDITS & CAMERA RECORDED) -->
+        <section id="videos" class="scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">JPP CINEMA</span>
+                    <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">VIDEOS &amp; REELS</h2>
+                </div>
+                <button type="button" onclick="openIntroVideoModal()" class="paper-btn paper-btn-red text-sm">
+                    ▶ WATCH 1:1 INTRO REEL
+                </button>
+            </div>
+
+            <!-- Featured Fan Film Trailer -->
+            <article onclick="openYouTubeModal('JQTXN7Xtg7Q', 'JPP: RECLAIM — OFFICIAL FAN TRAILER', 'https://www.youtube.com/watch?v=JQTXN7Xtg7Q&pp=ygULanBwIHJlY2xhaW0%3D')"
+                     class="comic-panel p-5 sm:p-6 mb-10 cursor-pointer group hover:-translate-y-1 transition-transform">
+                <div class="tape-strip"></div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-5 relative aspect-video rounded border-4 border-[#111] overflow-hidden bg-[#111]">
+                        <img src="https://img.youtube.com/vi/JQTXN7Xtg7Q/hqdefault.jpg" alt="JPP: RECLAIM Fan Trailer"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                             onerror="this.onerror=null; this.src='https://placehold.co/640x360/111111/ffd21f?text=JPP:+RECLAIM';">
+                        <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                            <span class="paper-btn paper-btn-red text-base">▶ PLAY TRAILER</span>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7">
+                        <span class="comic-caption-box text-xs mb-2">FEATURED FAN-MADE FILM TRAILER</span>
+                        <h3 class="font-comic-display text-4xl sm:text-5xl tracking-wider leading-none mb-2">JPP: RECLAIM</h3>
+                        <p class="text-sm sm:text-base font-bold leading-relaxed mb-4" style="color: var(--ink-muted);">
+                            The official fan-made JPP cinematic trailer. Click anywhere on this panel to play it directly inside the comic-book theater popup!
+                        </p>
+                        <span class="paper-btn paper-btn-yellow text-sm">OPEN IN COMIC THEATER ▶</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Subcategory Tabs: Edits & Camera Recorded -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" class="paper-btn paper-btn-cream text-sm video-tab-btn is-active" data-vcat="ALL" onclick="setVideoCategory('ALL')">ALL VIDEOS</button>
+                    <button type="button" class="paper-btn paper-btn-cream text-sm video-tab-btn" data-vcat="Edits" onclick="setVideoCategory('Edits')">EDITS</button>
+                    <button type="button" class="paper-btn paper-btn-cream text-sm video-tab-btn" data-vcat="Camera Recorded" onclick="setVideoCategory('Camera Recorded')">CAMERA RECORDED</button>
+                </div>
+                <span class="font-comic-mono text-xs font-bold opacity-75">AUTO-LABELED BY FILENAME</span>
+            </div>
+
+            <div id="videos-vault-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- SECTION 5: OFFICIAL BRAND ASSETS (LOGO & SEAL DOWNLOADS) -->
+        <section id="assets" class="scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="comic-caption-box text-xs sm:text-sm mb-2">OFFICIAL DOWNLOAD KIT</span>
+                    <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">JPP ASSETS</h2>
+                </div>
+                <p class="font-comic-mono text-xs font-bold opacity-80">OFFICIAL LOGO &amp; SEAL READY FOR DOWNLOAD</p>
+            </div>
+            <div id="assets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </section>
+
+        <!-- SECTION 6: ANNOUNCEMENTS -->
+        <section id="announcements" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="comic-caption-box text-xs sm:text-sm mb-2">PINNED NOTICE BOARD</span>
+                <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">ANNOUNCEMENTS</h2>
+            </div>
+            <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- SECTION 7: WEBSITE FEATURES -->
+        <section id="features" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="comic-caption-box text-xs sm:text-sm mb-2">BUILT DIFFERENT</span>
+                <h2 class="font-comic-display text-5xl sm:text-6xl tracking-wider leading-none">HQ FEATURES</h2>
+            </div>
+            <div id="features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         BACK-COVER FOOTER
+         ========================================================= -->
+    <footer class="border-t-4 border-[var(--border-ink)] py-10 px-4 text-center" style="background: var(--bg-surface);">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-comic-display text-3xl sm:text-4xl tracking-wider mb-2">JAI PRATHIK PAYALUGA — COMIC BOOK HQ</div>
+            <p class="font-comic-mono text-xs font-bold opacity-75">SINCE 2025 • SLOT A • JPP WILL RETURN IN 4TH SEM</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL 1: 1:1 INTRO VIDEO COMIC PANEL POPUP
+         ========================================================= -->
+    <div id="intro-video-modal" class="comic-modal-backdrop" role="dialog" aria-modal="true" aria-label="1:1 Intro Video Player">
+        <div class="comic-panel comic-modal-card w-full max-w-lg p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="comic-caption-box text-sm">OFFICIAL 1:1 INTRO REEL</span>
+                <button type="button" onclick="closeIntroVideoModal()" class="paper-btn paper-btn-red text-xs !py-1 !px-3">CLOSE ✕</button>
+            </div>
+
+            <div class="relative w-full max-h-[58dvh] mx-auto aspect-square bg-[#0d0d0d] border-4 border-[#111] rounded overflow-hidden shadow-[5px_5px_0_var(--shadow-ink)]">
+                <video id="intro-video-el" class="w-full h-full object-cover hidden" controls playsinline></video>
+
+                <div id="intro-video-fallback" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white">
+                    <div class="font-comic-mono text-xs text-[#ffd21f] font-bold mb-2">1:1 SQUARE PLAYER READY</div>
+                    <div class="font-comic-display text-4xl tracking-wider mb-3">JPP WILL RETURN IN 4TH SEM</div>
+                    <p class="text-xs font-bold text-gray-300 max-w-xs mb-5">
+                        Place <code>intro.mp4</code> next to <code>index.html</code> for auto-play, or click below to load your video file right now in Preview.
+                    </p>
+                    <button type="button" onclick="document.getElementById('intro-video-file').click()" class="paper-btn paper-btn-blue text-base">
+                        LOAD INTRO.MP4
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mt-4">
+                <button type="button" onclick="document.getElementById('intro-video-file').click()" class="paper-btn paper-btn-blue text-xs !py-1.5 !px-3">
+                    LOAD INTRO.MP4
+                </button>
+                <span class="font-comic-mono text-[11px] font-bold opacity-75">ASPECT RATIO 1:1</span>
+            </div>
+            <input type="file" id="intro-video-file" accept="video/*" class="hidden" onchange="handleIntroVideoUpload(event)">
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: UNIVERSAL COMIC DETAIL POPUP
+         ========================================================= -->
+    <div id="comic-detail-modal" class="comic-modal-backdrop" role="dialog" aria-modal="true" aria-label="Comic Detail Panel">
+        <div class="comic-panel comic-modal-card w-full max-w-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <span id="detail-modal-badge" class="comic-caption-box text-sm">DOSSIER</span>
+                <button type="button" onclick="closeComicDetailModal()" class="paper-btn paper-btn-red text-xs !py-1 !px-3">CLOSE ✕</button>
+            </div>
+            <div id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION
+         ========================================================= -->
+    <div id="toast-box" class="comic-panel-sm px-4 py-2.5 bg-[#ffd21f] text-[#111] font-comic-mono text-xs font-bold">
+        DONE!
+    </div>
+
+    <!-- =========================================================
+         MAIN APPLICATION SCRIPT
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           HELPER: EXTRACT CLEAN LABEL FROM FILE NAME
+           --------------------------------------------------------- */
+        function getFileNameLabel(path) {
+            if (!path) return 'Untitled';
+            const clean = String(path).split('?')[0].split('#')[0];
+            const file = clean.substring(clean.lastIndexOf('/') + 1);
+            return decodeURIComponent(file).replace(/\.[^/.]+$/, '');
+        }
+
+        /* ---------------------------------------------------------
+           1. DATA ARRAYS (READY FOR CLAUDE TO POPULATE FROM ZIPS)
+           --------------------------------------------------------- */
+        const PAYALUGA = [
+            // THE BIG 3
+            {
+                name: 'Jai Prathik',
+                role: 'Gang Leader',
+                tier: 'big3',
+                color: '#e62e2d',
+                initials: 'JP',
+                bio: 'Our most beloved gang leader helps people when they mess up at the last minute with his epic clutch. Bro has 99% social anxiety—only once witnessed at Kodaikanal on Oct 2026, then it went off again.',
+                skills: ['After Effects']
+            },
+            {
+                name: 'Anbu Pravin',
+                role: 'Founder',
+                tier: 'big3',
+                color: '#1e73e8',
+                initials: 'AP',
+                bio: 'Bro is known for his reels and dark jokes—the main catalyst and spark of Jai Prathik Payaluga. Another great clutcher like Prathik.',
+                skills: ['UI/UX', 'Humor']
+            },
+            {
+                name: 'Vinay',
+                role: 'Co-Founder',
+                tier: 'big3',
+                color: '#22a06b',
+                initials: 'VN',
+                bio: 'Handles every situation cool and jokes even when everyone—including him—is cooked. Always a calm fella.',
+                skills: ['Gaming']
+            },
+            // SQUAD MEMBERS (ALPHABETICAL ORDER)
+            {
+                name: 'Agheleish',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#d97706',
+                initials: 'AG',
+                bio: 'Bro is the twin of the person on the right card, but knows 100% ball knowledge of JPPs.',
+                skills: ['Hardware']
+            },
+            {
+                name: 'Ammetesh',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#dc2626',
+                initials: 'AM',
+                bio: 'Drops some "Kanni Vedi" on the group occasionally, roasting anyone when they never see it coming.',
+                skills: ['Editing']
+            },
+            {
+                name: 'Hariharan',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#0284c7',
+                initials: 'HH',
+                bio: 'Takes initiative in class and has admin rights in the classroom, yet holds a special corner for us Payaluga. Special hats off for his planning and coordination at Kodai.',
+                skills: ['Tactical Leadership']
+            },
+            {
+                name: 'Nihil',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#7c3aed',
+                initials: 'NH',
+                bio: 'Known for his 221 debut—the one who made the entire CSE dept search for him in a single day.',
+                skills: ['Chess']
+            },
+            {
+                name: 'Praveenkumar',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#059669',
+                initials: 'PK',
+                bio: 'Basically a nerd, and allegedly the next Principal of TCE according to rumours. A nice fella who always helps others in college stuff.',
+                skills: ['Nerd', 'Guitar']
+            },
+            {
+                name: 'Shanjay',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#ea580c',
+                initials: 'SJ',
+                bio: 'Known for his accurate rants about college and good at technical stuff in Linux and open-source—basically the squad techie.',
+                skills: ['OS', 'FOSS']
+            },
+            {
+                name: 'Shriram',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#4f46e5',
+                initials: 'SR',
+                bio: 'The silent clutcher—cooks things silently. Silent but powerful fella.',
+                skills: ['NPTEL']
+            },
+            {
+                name: 'Sri Sabarish',
+                role: 'Payaluga',
+                tier: 'squad',
+                color: '#be123c',
+                initials: 'SS',
+                bio: 'Known for his leadership qualities—takes things in hand, coordinates every semester, and makes sure nobody misses out on anything.',
+                skills: ['Leadership', 'Mridangam']
+            }
+        ];
+
+        // PHOTOS: Labels automatically default to the filename (no manual naming needed)
+        const PHOTOS = [
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.10 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.11 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.11 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.12 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.12 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.12 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.13 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.13 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.13 PM (3).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.13 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.14 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.14 PM - 2.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.14 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.15 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.15 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.15 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.16 PM - 2.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.16 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.17 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.17 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.17 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.18 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.18 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.18 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.19 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.19 PM - 2.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.19 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.20 PM - 2.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.20 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.21 PM (1).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.21 PM (2).jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.21 PM.jpeg' },
+            { src: 'assets/photos/WhatsApp Image 2026-12-30 at 10.03.22 PM.jpeg' },
+        ];
+
+        // POSTERS: Additional posters from posters.zip can be appended here (filename used as label if title omitted)
+        const POSTERS = [
+            {
+                id: 'big3',
+                title: 'THE BIG 3 — RYOIKI TENKAI EDITION',
+                tag: 'DOMAIN EXPANSION POSTER',
+                aspect: 'aspect-video',
+                src: 'assets/posters/big3-poster.jpg',
+                description: 'Domain Expansion inspired tri-panel poster featuring Anbu Pravin, Jai Prathik & Vinay.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 450" class="w-full h-full">
+                        <rect width="800" height="450" fill="#111"/>
+                        <polygon points="0,0 285,0 245,450 0,450" fill="#0d47a1"/>
+                        <polygon points="295,0 535,0 495,450 255,450" fill="#c62828"/>
+                        <polygon points="545,0 800,0 800,450 505,450" fill="#1b5e20"/>
+                        <text x="400" y="210" text-anchor="middle" font-family="Bangers, cursive" font-size="68" fill="#ffd21f" stroke="#111" stroke-width="6" paint-order="stroke">THE BIG 3</text>
+                        <text x="400" y="265" text-anchor="middle" font-family="Space Mono, monospace" font-size="22" font-weight="700" fill="#ffffff">RYOIKI TENKAI EDITION</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'kirkycraft',
+                title: 'KIRKYCRAFT v2.21 — THE 2ND COMING OF KIRK',
+                tag: 'MINECRAFT SMP POSTER',
+                aspect: 'aspect-[3/4] max-h-[440px]',
+                src: 'assets/posters/kirkycraft-poster.jpg',
+                serverIp: 'psychic-wannabe.tun.ply.gg',
+                serverNote: "Locally hosted on Shanjay's phone • Opening 19th December",
+                description: 'Official JPP Minecraft SMP server poster. Update to latest version & join the gang!',
+                fallbackSvg: `
+                    <svg viewBox="0 0 600 800" class="w-full h-full">
+                        <rect width="600" height="800" fill="#2e7d32"/>
+                        <rect width="600" height="420" fill="#4fc3f7"/>
+                        <rect y="360" width="600" height="440" fill="#388e3c"/>
+                        <text x="300" y="340" text-anchor="middle" font-family="Bangers, cursive" font-size="78" fill="#ffffff" stroke="#111" stroke-width="8" paint-order="stroke">KIRKYCRAFT</text>
+                        <text x="300" y="400" text-anchor="middle" font-family="Bangers, cursive" font-size="38" fill="#ffd21f" stroke="#111" stroke-width="5" paint-order="stroke">v2.21 • THE 2ND COMING OF KIRK</text>
+                        <text x="300" y="690" text-anchor="middle" font-family="Space Mono, monospace" font-size="20" font-weight="700" fill="#ffffff">psychic-wannabe.tun.ply.gg</text>
+                    </svg>
+                `
+            },
+            { src: 'assets/posters/Avengers__The_Age_of_JPPs.jpeg', aspect: 'aspect-[4/3]' },
+            { src: 'assets/posters/GTA_inspired.jpeg', aspect: 'aspect-video' }
+        ];
+
+        // VIDEOS VAULT: Subcategories "Edits" & "Camera Recorded" (auto-labeled by filename)
+        const VIDEOS_VAULT = [
+            { category: 'Edits', src: 'assets/videos/Edits/NIHIL_Mog.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Nihil_Gotham_Chess.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Nihil_Naslen.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Nihil_Sticker.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Prathik_Napolean.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Sabarish_10.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Sabrish_HBD.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Shanjay_Doomsday.mp4' },
+            { category: 'Edits', src: 'assets/videos/Edits/Shanjay_HBD.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam1.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam2.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam3.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam4.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam5.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam6.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/cam7.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam8.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam9.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam10.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam11.mp4' },
+            { category: 'Camera Recorded', src: 'assets/videos/Camera Recorded/Cam12.mp4' },
+        ];
+
+        // BRAND ASSETS: Official Logo & Seal for download
+        const BRAND_ASSETS = [
+            {
+                name: 'OFFICIAL JPP LOGO',
+                tag: 'PRIMARY EMBLEM',
+                src: 'assets/jpp-logo.jpg',
+                downloadName: 'JPP-Official-Logo.jpg',
+                desc: 'The prestigious Jai Prathik Payaluga circular emblem—ready for posters, edits, thumbnails, and merch.',
+                fallbackSvg: `<div class="w-32 h-32 rounded-full border-4 border-[#ffd21f] bg-[#111] flex items-center justify-center font-comic-display text-5xl text-[#ffd21f]">JPP</div>`
+            },
+            {
+                name: 'OFFICIAL JPP SEAL',
+                tag: 'STAMP & WATERMARK',
+                src: 'assets/jpp-seal.png',
+                downloadName: 'JPP-Official-Seal.png',
+                desc: 'Official Jai Prathik Payaluga collector seal—use it to stamp posters, reels, and squad releases.',
+                fallbackSvg: `<div class="w-32 h-32 rounded-full border-4 border-dashed border-[#e62e2d] bg-[#111] flex items-center justify-center font-comic-display text-3xl text-[#e62e2d] text-center leading-tight">JPP<br>SEAL</div>`
+            }
+        ];
+
+        const ANNOUNCEMENTS = [
+            {
+                tag: 'PINNED',
+                color: '#e62e2d',
+                date: '4TH SEM',
+                title: 'JPP WILL RETURN IN 4TH SEM',
+                body: 'The squad gears up for the next chapter. New edits, fresh chaos, and more last-minute clutches incoming.'
+            },
+            {
+                tag: 'SMP LIVE',
+                color: '#22a06b',
+                date: 'DEC 19',
+                title: 'KIRKYCRAFT v2.21 SERVER',
+                body: "Update to the latest Minecraft version and connect to psychic-wannabe.tun.ply.gg (hosted locally on Shanjay's phone)."
+            },
+            {
+                tag: 'CINEMA',
+                color: '#1e73e8',
+                date: 'OUT NOW',
+                title: 'JPP: RECLAIM TRAILER LIVE',
+                body: 'Watch the official fan-made JPP: RECLAIM trailer directly inside the comic theater in the Videos section.'
+            }
+        ];
+
+        const FEATURES = [
+            {
+                title: 'SCROLL-UNFOLDING COMIC TOUR',
+                desc: '4 interactive comic chapters with rotating speed-lines, side-by-side origin story, aperture card scrub, and split-curtain HQ entrance.'
+            },
+            {
+                title: 'APPLE WATCH HONEYCOMB PHOTOS',
+                desc: 'Drag-to-pan comic photo bubbles with watchOS fisheye magnification and uncropped full-panel modal viewing.'
+            },
+            {
+                title: '1:1 INTRO & YOUTUBE THEATER',
+                desc: 'Dedicated 1:1 square intro video player plus embedded comic theater for JPP: RECLAIM, Edits and Camera Recorded videos.'
+            },
+            {
+                title: 'LIGHT, SANDLE & DARK MODES',
+                desc: 'Three tailored comic-book paper themes with halftone textures and automatic preference saving.'
+            },
+            {
+                title: 'OFFICIAL BRAND ASSETS KIT',
+                desc: 'One-click download cards for the official JPP Logo and JPP Seal right inside the HQ.'
+            },
+            {
+                title: 'PORTRAIT & LANDSCAPE READY',
+                desc: 'Responsive comic layouts tuned for desktops, tablets, mobile portrait, and compact mobile landscape screens.'
+            }
+        ];
+
+        /* ---------------------------------------------------------
+           2. THEME ENGINE (LIGHT / SANDLE / DARK)
+           --------------------------------------------------------- */
+        function setTheme(theme) {
+            const valid = ['light', 'sandle', 'dark'].includes(theme) ? theme : 'sandle';
+            document.documentElement.setAttribute('data-theme', valid);
+            try { localStorage.setItem('jpp-comic-theme', valid); } catch (e) {}
+            document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.setTheme === valid);
+            });
+        }
+
+        function initTheme() {
+            let saved = 'sandle';
+            try { saved = localStorage.getItem('jpp-comic-theme') || 'sandle'; } catch (e) {}
+            setTheme(saved);
+        }
+
+        /* ---------------------------------------------------------
+           3. RENDER PAYALUGA, HONEYCOMB PHOTOS, POSTERS & VAULTS
+           --------------------------------------------------------- */
+        function renderPayaluga() {
+            const big3Grid = document.getElementById('big3-grid');
+            const squadGrid = document.getElementById('squad-grid');
+            if (!big3Grid || !squadGrid) return;
+
+            const big3 = [];
+            const squad = [];
+
+            PAYALUGA.forEach((m, idx) => {
+                const stickers = m.skills.map((s) => `<span class="skill-sticker">★ ${s}</span>`).join('');
+                const cardHtml = `
+                    <article onclick="openMemberModal(${idx})"
+                             class="${m.tier === 'big3' ? 'comic-panel p-6' : 'comic-panel-sm p-5'} cursor-pointer group hover:-translate-y-1 transition-transform flex flex-col justify-between">
+                        ${m.tier === 'big3' ? '<div class="tape-strip"></div>' : ''}
+                        <div>
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-14 h-14 rounded-xl border-3 border-[#111] shadow-[3px_3px_0_var(--shadow-ink)] flex items-center justify-center font-comic-display text-3xl text-white shrink-0"
+                                     style="background: ${m.color};">
+                                    ${m.initials}
+                                </div>
+                                <div>
+                                    <span class="font-comic-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-[#111] rounded text-white inline-block mb-1"
+                                          style="background: ${m.color};">
+                                        ${m.role}
+                                    </span>
+                                    <h3 class="font-comic-display text-3xl tracking-wider leading-none">${m.name}</h3>
+                                </div>
+                            </div>
+                            <p class="text-sm font-bold leading-relaxed mb-4" style="color: var(--ink-muted);">
+                                ${m.bio}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2 border-t-2 border-dashed border-[var(--border-ink)]">
+                            ${stickers}
+                        </div>
+                    </article>
+                `;
+                if (m.tier === 'big3') big3.push(cardHtml);
+                else squad.push(cardHtml);
+            });
+
+            big3Grid.innerHTML = big3.join('');
+            squadGrid.innerHTML = squad.join('');
+        }
+
+        // Apple Watch Comic Honeycomb State
+        const honeycombState = {
+            panX: 0,
+            panY: 0,
+            targetPanX: 0,
+            targetPanY: 0,
+            maxPan: 160,
+            bubbleSize: 120,
+            spacing: 128,
+            nodes: [],
+            isDragging: false,
+            moved: false,
+            startX: 0,
+            startY: 0,
+            startPanX: 0,
+            startPanY: 0,
+            rafId: null,
+            initialized: false
+        };
+
+        // Generate concentric hexagonal spiral coordinates for any number of photos (4 to 100+)
+        function generateHexSpiral(count) {
+            const coords = [];
+            if (count <= 0) return coords;
+            coords.push({ q: 0, r: 0 });
+            const dirs = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+            let ring = 1;
+            while (coords.length < count) {
+                let q = -ring;
+                let r = ring;
+                for (let d = 0; d < 6 && coords.length < count; d++) {
+                    for (let step = 0; step < ring && coords.length < count; step++) {
+                        coords.push({ q, r });
+                        q += dirs[d][0];
+                        r += dirs[d][1];
+                    }
+                }
+                ring++;
+            }
+            return coords;
+        }
+
+        function updateHoneycombLayout() {
+            const viewport = document.getElementById('photos-honeycomb-viewport');
+            if (!viewport) return;
+            const vw = viewport.clientWidth || 360;
+            const vh = viewport.clientHeight || 460;
+            const radiusX = Math.max(120, vw * 0.58);
+            const radiusY = Math.max(120, vh * 0.58);
+
+            honeycombState.panX += (honeycombState.targetPanX - honeycombState.panX) * 0.16;
+            honeycombState.panY += (honeycombState.targetPanY - honeycombState.panY) * 0.16;
+
+            const half = honeycombState.bubbleSize / 2;
+
+            honeycombState.nodes.forEach((node) => {
+                const rawX = node.baseX + honeycombState.panX;
+                const rawY = node.baseY + honeycombState.panY;
+                const t = clamp(Math.hypot(rawX / radiusX, rawY / radiusY), 0, 1);
+
+                // watchOS fisheye scale: center bubbles pop larger, outer bubbles shrink smoothly
+                const scale = 1.15 - 0.56 * (t * t);
+                const pull = 1 - 0.09 * t;
+                const fx = rawX * pull;
+                const fy = rawY * pull;
+
+                node.el.style.transform = `translate3d(${(fx - half).toFixed(1)}px, ${(fy - half).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                node.el.style.zIndex = String(Math.round((1 - t) * 30) + 1);
+            });
+        }
+
+        function startHoneycombLoop() {
+            if (honeycombState.rafId) return;
+            function tick() {
+                updateHoneycombLayout();
+                honeycombState.rafId = requestAnimationFrame(tick);
+            }
+            honeycombState.rafId = requestAnimationFrame(tick);
+        }
+
+        function initHoneycombInteraction() {
+            if (honeycombState.initialized) return;
+            const viewport = document.getElementById('photos-honeycomb-viewport');
+            if (!viewport) return;
+            honeycombState.initialized = true;
+
+            const onDown = (clientX, clientY) => {
+                honeycombState.isDragging = true;
+                honeycombState.moved = false;
+                honeycombState.startX = clientX;
+                honeycombState.startY = clientY;
+                honeycombState.startPanX = honeycombState.targetPanX;
+                honeycombState.startPanY = honeycombState.targetPanY;
+                viewport.classList.add('is-dragging');
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!honeycombState.isDragging) return;
+                const dx = clientX - honeycombState.startX;
+                const dy = clientY - honeycombState.startY;
+                if (Math.hypot(dx, dy) > 7) honeycombState.moved = true;
+                const limit = honeycombState.maxPan;
+                honeycombState.targetPanX = clamp(honeycombState.startPanX + dx, -limit, limit);
+                honeycombState.targetPanY = clamp(honeycombState.startPanY + dy, -limit, limit);
+            };
+
+            const onUp = () => {
+                if (!honeycombState.isDragging) return;
+                honeycombState.isDragging = false;
+                viewport.classList.remove('is-dragging');
+            };
+
+            viewport.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                onDown(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onUp);
+
+            viewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                onDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            viewport.addEventListener('touchmove', (e) => {
+                if (!honeycombState.isDragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            window.addEventListener('touchend', onUp);
+            window.addEventListener('resize', renderPhotosCollage);
+
+            startHoneycombLoop();
+        }
+
+        function centerHoneycomb() {
+            honeycombState.targetPanX = 0;
+            honeycombState.targetPanY = 0;
+        }
+
+        function renderPhotosCollage() {
+            const stage = document.getElementById('photos-honeycomb-stage');
+            const viewport = document.getElementById('photos-honeycomb-viewport');
+            if (!stage || !viewport) return;
+
+            const isSmall = window.innerWidth < 640;
+            let rings = 1;
+            while (1 + 3 * rings * (rings + 1) < PHOTOS.length) rings++;
+            const fit = Math.min(
+                viewport.clientWidth / ((2 * rings + 1) * 1.07),
+                viewport.clientHeight / ((1.732 * rings + 1) * 1.07)
+            );
+            const size = Math.round(clamp(fit, isSmall ? 96 : 132, isSmall ? 140 : 230));
+            const spacing = size * 1.07;
+            honeycombState.bubbleSize = size;
+            honeycombState.spacing = spacing;
+
+            const coords = generateHexSpiral(PHOTOS.length);
+            const xs = coords.map((c) => c.q + c.r * 0.5);
+            const ys = coords.map((c) => c.r * Math.sqrt(3) * 0.5);
+            const midX = coords.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0;
+            const midY = coords.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 0;
+            let maxDist = 0;
+            stage.innerHTML = '';
+            honeycombState.nodes = [];
+
+            PHOTOS.forEach((p, idx) => {
+                const c = coords[idx] || { q: 0, r: 0 };
+                const baseX = spacing * (c.q + c.r * 0.5 - midX);
+                const baseY = spacing * (c.r * Math.sqrt(3) * 0.5 - midY);
+                maxDist = Math.max(maxDist, Math.hypot(baseX, baseY));
+
+                const label = p.title || getFileNameLabel(p.src);
+                const fb = p.fallback || 'https://placehold.co/600x450/f3e4c6/141414?text=JPP+PHOTO';
+
+                const bubble = document.createElement('button');
+                bubble.type = 'button';
+                bubble.className = 'comic-hex-bubble';
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.setAttribute('aria-label', label);
+                bubble.innerHTML = `<img src="${p.src}" alt="${label}" loading="lazy" onerror="this.onerror=null; this.src='${fb}';">`;
+
+                bubble.addEventListener('click', (e) => {
+                    if (honeycombState.moved) {
+                        e.preventDefault();
+                        return;
+                    }
+                    openPhotoModal(idx);
+                });
+
+                stage.appendChild(bubble);
+                honeycombState.nodes.push({ el: bubble, baseX, baseY });
+            });
+
+            honeycombState.maxPan = Math.max(120, maxDist + size * 0.4);
+            honeycombState.targetPanX = clamp(honeycombState.targetPanX, -honeycombState.maxPan, honeycombState.maxPan);
+            honeycombState.targetPanY = clamp(honeycombState.targetPanY, -honeycombState.maxPan, honeycombState.maxPan);
+
+            initHoneycombInteraction();
+            updateHoneycombLayout();
+        }
+
+        function shuffleCollage() {
+            for (let i = PHOTOS.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [PHOTOS[i], PHOTOS[j]] = [PHOTOS[j], PHOTOS[i]];
+            }
+            centerHoneycomb();
+            renderPhotosCollage();
+            showToast('HONEYCOMB SHUFFLED!');
+        }
+
+        function handlePhotosUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            files.forEach((file, i) => {
+                const url = URL.createObjectURL(file);
+                const label = getFileNameLabel(file.name);
+                if (i < PHOTOS.length && !PHOTOS[i].isUploaded) {
+                    PHOTOS[i].src = url;
+                    PHOTOS[i].title = label;
+                    PHOTOS[i].isUploaded = true;
+                } else {
+                    PHOTOS.push({
+                        title: label,
+                        src: url,
+                        fallback: url,
+                        isUploaded: true
+                    });
+                }
+            });
+            centerHoneycomb();
+            renderPhotosCollage();
+            showToast(`LOADED ${files.length} PHOTO(S) INTO HONEYCOMB!`);
+        }
+
+        function renderPosters() {
+            const grid = document.getElementById('posters-grid');
+            if (!grid) return;
+            grid.innerHTML = POSTERS.map((poster, idx) => {
+                const label = poster.title || getFileNameLabel(poster.src);
+                const tag = poster.tag || 'OFFICIAL POSTER';
+                const aspect = poster.aspect || 'aspect-[3/4] max-h-[440px]';
+                const fallbackBlock = poster.fallbackSvg || `
+                    <div class="w-full h-full flex items-center justify-center text-center p-6 text-white font-comic-mono text-xs font-bold">
+                        ${label}
+                    </div>
+                `;
+                return `
+                    <article onclick="openPosterModal(${idx})"
+                             class="comic-panel p-5 cursor-pointer group hover:-translate-y-1 transition-transform">
+                        <div class="tape-strip"></div>
+                        <div class="mb-3 flex items-center justify-between gap-2">
+                            <span class="comic-caption-box text-xs">${tag}</span>
+                            <span class="font-comic-mono text-[11px] font-bold opacity-75">CLICK TO INSPECT</span>
+                        </div>
+                        <div class="relative w-full ${aspect} mx-auto rounded border-3 border-[#111] overflow-hidden bg-[#111] mb-4 flex items-center justify-center">
+                            <img id="poster-img-${idx}" src="${poster.src}" alt="${label}" loading="lazy"
+                                 class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full hidden items-center justify-center">${fallbackBlock}</div>
+                        </div>
+                        <h3 class="font-comic-display text-3xl tracking-wider leading-tight break-words">${label}</h3>
+                        ${poster.description ? `<p class="text-sm font-bold mt-1.5" style="color: var(--ink-muted);">${poster.description}</p>` : ''}
+                        ${poster.serverIp ? `
+                            <div class="mt-4 pt-3 border-t-2 border-dashed border-[var(--border-ink)] flex flex-wrap items-center justify-between gap-2">
+                                <code class="font-comic-mono text-xs font-bold px-2.5 py-1 rounded bg-[#111] text-[#ffd21f]">${poster.serverIp}</code>
+                                <button type="button" onclick="event.stopPropagation(); copyText('${poster.serverIp}', 'SERVER IP COPIED!')"
+                                        class="paper-btn paper-btn-green text-xs !py-1 !px-3">
+                                    COPY IP
+                                </button>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        let activeVideoCategory = 'ALL';
+
+        function setVideoCategory(cat) {
+            activeVideoCategory = cat;
+            document.querySelectorAll('.video-tab-btn').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.vcat === cat);
+            });
+            renderVideosVault();
+        }
+
+        function renderVideosVault() {
+            const grid = document.getElementById('videos-vault-grid');
+            if (!grid) return;
+
+            const filtered = activeVideoCategory === 'ALL'
+                ? VIDEOS_VAULT
+                : VIDEOS_VAULT.filter((v) => v.category === activeVideoCategory);
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 font-comic-mono text-xs font-bold opacity-75">NO VIDEOS IN THIS CATEGORY YET.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((v) => {
+                const label = v.title || getFileNameLabel(v.src);
+                const badgeColor = v.category === 'Camera Recorded' ? '#22a06b' : '#e62e2d';
+                const safeSrc = v.src.replace(/'/g, "\\'");
+                const safeLabel = label.replace(/'/g, "\\'");
+                const safeCat = v.category.replace(/'/g, "\\'");
+                return `
+                    <article onclick="openLocalVideoModal('${safeSrc}', '${safeLabel}', '${safeCat}')"
+                             class="comic-panel-sm p-4 cursor-pointer group hover:-translate-y-1 transition-transform flex flex-col justify-between">
+                        <div>
+                            <div class="relative aspect-video rounded border-3 border-[#111] overflow-hidden bg-[#111] mb-3 flex items-center justify-center">
+                                <video src="${v.src}" preload="metadata" muted playsinline
+                                       class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"></video>
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                    <span class="paper-btn paper-btn-yellow text-sm !py-1.5 !px-3.5">▶ PLAY</span>
+                                </div>
+                                <span class="absolute top-2 left-2 font-comic-mono text-[10px] font-bold px-2 py-0.5 border-2 border-[#111] text-white rounded uppercase"
+                                      style="background: ${badgeColor};">
+                                    ${v.category}
+                                </span>
+                            </div>
+                            <h4 class="font-comic-mono text-xs sm:text-sm font-bold break-words leading-snug" title="${label}">
+                                ${label}
+                            </h4>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderBrandAssets() {
+            const grid = document.getElementById('assets-grid');
+            if (!grid) return;
+            grid.innerHTML = BRAND_ASSETS.map((asset) => `
+                <article class="comic-panel p-6 flex flex-col justify-between">
+                    <div class="tape-strip"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="comic-caption-box text-xs">${asset.tag}</span>
+                            <span class="font-comic-mono text-[11px] font-bold opacity-75">FREE TO USE</span>
+                        </div>
+                        <div class="w-full h-56 rounded-lg border-3 border-[#111] bg-[#121212] flex items-center justify-center p-4 mb-4 overflow-hidden">
+                            <img src="${asset.src}" alt="${asset.name}" class="max-h-full max-w-full object-contain"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden items-center justify-center">${asset.fallbackSvg}</div>
+                        </div>
+                        <h3 class="font-comic-display text-3xl tracking-wider mb-1.5">${asset.name}</h3>
+                        <p class="text-sm font-bold leading-relaxed mb-5" style="color: var(--ink-muted);">${asset.desc}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-3 border-t-2 border-dashed border-[var(--border-ink)]">
+                        <a href="${asset.src}" download="${asset.downloadName}" class="paper-btn paper-btn-yellow text-sm">
+                            ⬇ DOWNLOAD ASSET
+                        </a>
+                        <a href="${asset.src}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-cream text-sm">
+                            OPEN FULL SIZE ↗
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderAnnouncements() {
+            const grid = document.getElementById('announcements-grid');
+            if (!grid) return;
+            grid.innerHTML = ANNOUNCEMENTS.map((a) => `
+                <article class="comic-panel p-5">
+                    <div class="tape-strip"></div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-comic-mono text-xs font-bold px-2 py-0.5 border-2 border-[#111] text-white rounded" style="background: ${a.color};">${a.tag}</span>
+                        <span class="font-comic-mono text-xs font-bold opacity-75">${a.date}</span>
+                    </div>
+                    <h3 class="font-comic-display text-2xl sm:text-3xl tracking-wider mb-2">${a.title}</h3>
+                    <p class="text-sm font-bold leading-relaxed" style="color: var(--ink-muted);">${a.body}</p>
+                </article>
+            `).join('');
+        }
+
+        function renderFeatures() {
+            const grid = document.getElementById('features-grid');
+            if (!grid) return;
+            grid.innerHTML = FEATURES.map((f, idx) => `
+                <article class="comic-panel-sm p-5">
+                    <div class="font-comic-mono text-xs font-bold text-[#e62e2d] mb-1">FEATURE #0${idx + 1}</div>
+                    <h3 class="font-comic-display text-2xl tracking-wider mb-2">${f.title}</h3>
+                    <p class="text-sm font-bold leading-relaxed" style="color: var(--ink-muted);">${f.desc}</p>
+                </article>
+            `).join('');
+        }
+
+        function renderContent() {
+            renderPayaluga();
+            renderPhotosCollage();
+            renderPosters();
+            renderVideosVault();
+            renderBrandAssets();
+            renderAnnouncements();
+            renderFeatures();
+        }
+
+        /* ---------------------------------------------------------
+           4. COMIC-PANEL POPUP MODALS
+           --------------------------------------------------------- */
+        let activePosterUploadIdx = 0;
+
+        function openDetailModal(badgeText, htmlContent) {
+            const modal = document.getElementById('comic-detail-modal');
+            const badge = document.getElementById('detail-modal-badge');
+            const body = document.getElementById('detail-modal-body');
+            if (!modal || !badge || !body) return;
+            badge.textContent = badgeText;
+            body.innerHTML = htmlContent;
+            modal.classList.add('is-open');
+        }
+
+        function closeComicDetailModal() {
+            const modal = document.getElementById('comic-detail-modal');
+            const body = document.getElementById('detail-modal-body');
+            if (modal) modal.classList.remove('is-open');
+            if (body) body.innerHTML = '';
+        }
+
+        function openMemberModal(idx) {
+            const m = PAYALUGA[idx];
+            if (!m) return;
+            const stickers = m.skills.map((s) => `<span class="skill-sticker text-xs">★ ${s}</span>`).join('');
+            openDetailModal(`${m.role} • JPP DOSSIER`, `
+                <div class="flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-24 h-24 rounded-xl border-4 border-[#111] shadow-[5px_5px_0_var(--shadow-ink)] flex items-center justify-center font-comic-display text-5xl text-white shrink-0"
+                         style="background: ${m.color};">
+                        ${m.initials}
+                    </div>
+                    <div>
+                        <h3 class="font-comic-display text-4xl sm:text-5xl tracking-wider leading-none mb-2">${m.name}</h3>
+                        <p class="text-base sm:text-lg font-bold leading-relaxed mb-4" style="color: var(--ink-muted);">${m.bio}</p>
+                        <div class="font-comic-mono text-xs font-bold mb-2 opacity-75">SIGNATURE SKILLS:</div>
+                        <div class="flex flex-wrap gap-2">${stickers}</div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function openPhotoModal(idx) {
+            const p = PHOTOS[idx];
+            if (!p) return;
+            const label = p.title || getFileNameLabel(p.src);
+            const fb = p.fallback || 'https://placehold.co/600x450/f3e4c6/141414?text=JPP+PHOTO';
+            const prevIdx = (idx - 1 + PHOTOS.length) % PHOTOS.length;
+            const nextIdx = (idx + 1) % PHOTOS.length;
+            openDetailModal(`PHOTO ${idx + 1} OF ${PHOTOS.length}`, `
+                <div class="w-full bg-[#111] border-4 border-[#111] rounded overflow-hidden flex items-center justify-center max-h-[62vh]">
+                    <img src="${p.src}" alt="${label}" class="max-h-[60vh] w-auto max-w-full object-contain"
+                         onerror="this.onerror=null; this.src='${fb}';">
+                </div>
+                <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h3 class="font-comic-mono text-sm sm:text-base font-bold break-words">${label}</h3>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="openPhotoModal(${prevIdx})" class="paper-btn paper-btn-yellow text-sm !py-1.5">← PREV</button>
+                        <button type="button" onclick="openPhotoModal(${nextIdx})" class="paper-btn paper-btn-yellow text-sm !py-1.5">NEXT →</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function openPosterModal(idx) {
+            const poster = POSTERS[idx];
+            if (!poster) return;
+            activePosterUploadIdx = idx;
+            const label = poster.title || getFileNameLabel(poster.src);
+            const tag = poster.tag || 'OFFICIAL POSTER';
+            openDetailModal(tag, `
+                <div class="w-full bg-[#111] border-4 border-[#111] rounded overflow-hidden flex items-center justify-center max-h-[58vh]">
+                    <img id="modal-poster-img" src="${poster.src}" alt="${label}"
+                         class="max-h-[56vh] w-auto max-w-full object-contain"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="w-full max-w-md hidden">${poster.fallbackSvg || ''}</div>
+                </div>
+                <h3 class="font-comic-display text-3xl sm:text-4xl tracking-wider mt-4 break-words">${label}</h3>
+                ${poster.description ? `<p class="text-sm font-bold mt-1" style="color: var(--ink-muted);">${poster.description}</p>` : ''}
+                ${poster.serverIp ? `
+                    <div class="mt-3 p-3 rounded border-3 border-[#111] bg-[var(--bg-panel-alt)] flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-comic-mono text-[11px] font-bold">MINECRAFT SERVER ADDRESS</div>
+                            <code class="font-comic-mono text-sm font-bold text-[#e62e2d]">${poster.serverIp}</code>
+                            <div class="text-xs font-bold mt-0.5 opacity-80">${poster.serverNote}</div>
+                        </div>
+                        <button type="button" onclick="copyText('${poster.serverIp}', 'KIRKYCRAFT IP COPIED!')" class="paper-btn paper-btn-green text-sm">
+                            COPY IP
+                        </button>
+                    </div>
+                ` : ''}
+                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="document.getElementById('poster-file-input').click()" class="paper-btn paper-btn-blue text-sm">
+                        LOAD POSTER JPG
+                    </button>
+                </div>
+            `);
+        }
+
+        function handlePosterUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            POSTERS[activePosterUploadIdx].src = url;
+            renderPosters();
+            openPosterModal(activePosterUploadIdx);
+            showToast('POSTER IMAGE LOADED LIVE!');
+        }
+
+        function openLocalVideoModal(src, title, category) {
+            openDetailModal(`${category} • JPP CINEMA`, `
+                <div class="w-full bg-black border-4 border-[#111] rounded overflow-hidden flex items-center justify-center max-h-[65vh]">
+                    <video src="${src}" controls autoplay playsinline class="max-h-[62vh] w-full object-contain"></video>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="font-comic-mono text-sm sm:text-base font-bold break-words">${title}</h3>
+                    <a href="${src}" download class="paper-btn paper-btn-yellow text-xs !py-1.5">⬇ DOWNLOAD VIDEO</a>
+                </div>
+            `);
+        }
+
+        function openYouTubeModal(videoId, title, watchUrl) {
+            openDetailModal('JPP CINEMA • YOUTUBE', `
+                <div class="w-full aspect-video bg-black border-4 border-[#111] rounded overflow-hidden">
+                    <iframe class="w-full h-full"
+                            src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+                            title="${title}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="font-comic-display text-3xl tracking-wider">${title}</h3>
+                    <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-red text-sm">
+                        YOUTUBE ↗
+                    </a>
+                </div>
+            `);
+        }
+
+        /* ---------------------------------------------------------
+           5. 1:1 INTRO VIDEO MODAL
+           --------------------------------------------------------- */
+        let introVideoLoaded = false;
+
+        function initIntroVideoDetection() {
+            const vid = document.getElementById('intro-video-el');
+            const fallback = document.getElementById('intro-video-fallback');
+            if (!vid) return;
+
+            vid.onloadeddata = () => {
+                introVideoLoaded = true;
+                vid.classList.remove('hidden');
+                if (fallback) fallback.classList.add('hidden');
+            };
+            vid.onerror = () => {
+                introVideoLoaded = false;
+                vid.classList.add('hidden');
+                if (fallback) fallback.classList.remove('hidden');
+            };
+            vid.src = 'intro.mp4';
+        }
+
+        function openIntroVideoModal() {
+            const modal = document.getElementById('intro-video-modal');
+            const vid = document.getElementById('intro-video-el');
+            if (modal) modal.classList.add('is-open');
+            if (vid && introVideoLoaded) {
+                vid.currentTime = 0;
+                vid.play().catch(() => {});
+            }
+        }
+
+        function closeIntroVideoModal() {
+            const modal = document.getElementById('intro-video-modal');
+            const vid = document.getElementById('intro-video-el');
+            if (modal) modal.classList.remove('is-open');
+            if (vid) vid.pause();
+        }
+
+        function handleIntroVideoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const vid = document.getElementById('intro-video-el');
+            const fallback = document.getElementById('intro-video-fallback');
+            if (vid) {
+                vid.src = url;
+                vid.classList.remove('hidden');
+                introVideoLoaded = true;
+                if (fallback) fallback.classList.add('hidden');
+                vid.play().catch(() => {});
+                showToast('1:1 INTRO VIDEO LOADED!');
+            }
+        }
+
+        /* ---------------------------------------------------------
+           6. SCROLL-UNFOLDING COMIC TOUR ENGINE
+           --------------------------------------------------------- */
+        let autoPlayActive = false;
+        let autoPlayRaf = null;
+
+        function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+        function mapRange(val, inMin, inMax) { return clamp((val - inMin) / (inMax - inMin), 0, 1); }
+
+        function updateTourVisuals() {
+            const track = document.getElementById('tour-track');
+            if (!track) return;
+
+            const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+            const scrolled = clamp(window.scrollY - track.offsetTop, 0, maxScroll);
+            const tourProgress = scrolled / maxScroll;
+
+            const activeIdx = tourProgress < 0.24 ? 0 : tourProgress < 0.50 ? 1 : tourProgress < 0.78 ? 2 : 3;
+            document.querySelectorAll('.rail-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === activeIdx);
+            });
+
+            const ch1 = document.getElementById('chapter-1');
+            const ch1Out = mapRange(tourProgress, 0.14, 0.25);
+            if (ch1) {
+                const op1 = 1 - ch1Out;
+                ch1.style.opacity = op1;
+                ch1.style.transform = `scale(${1 - ch1Out * 0.08}) translateY(${-ch1Out * 30}px)`;
+                ch1.classList.toggle('is-interactive', op1 > 0.2);
+            }
+
+            const ch2 = document.getElementById('chapter-2');
+            const ch2In = mapRange(tourProgress, 0.22, 0.32);
+            const ch2Out = mapRange(tourProgress, 0.44, 0.53);
+            if (ch2) {
+                const op2 = ch2In * (1 - ch2Out);
+                ch2.style.opacity = op2;
+                ch2.style.transform = `translateY(${(1 - ch2In) * 36 - ch2Out * 30}px)`;
+                ch2.classList.toggle('is-interactive', op2 > 0.2);
+            }
+
+            const ch3 = document.getElementById('chapter-3');
+            const ch3In = mapRange(tourProgress, 0.50, 0.60);
+            const ch3Scrub = mapRange(tourProgress, 0.62, 0.76);
+            const ch3Out = mapRange(tourProgress, 0.75, 0.83);
+            if (ch3) {
+                const op3 = ch3In * (1 - ch3Out);
+                ch3.style.opacity = op3;
+                const aperture = document.getElementById('ch3-aperture');
+                if (aperture) {
+                    const insetY = (1 - ch3In) * 44;
+                    const insetX = (1 - ch3In) * 32;
+                    aperture.style.clipPath = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${(1 - ch3In) * 18}px)`;
+                }
+                const ch3Track = document.getElementById('ch3-track');
+                if (ch3Track) {
+                    const maxShift = Math.max(0, ch3Track.scrollWidth - ch3Track.parentElement.clientWidth + 24);
+                    ch3Track.style.transform = `translateX(${-ch3Scrub * maxShift}px)`;
+                }
+            }
+
+            const ch4 = document.getElementById('chapter-4');
+            const ch4In = mapRange(tourProgress, 0.79, 0.86);
+            const ch4Split = mapRange(tourProgress, 0.87, 0.99);
+            if (ch4) {
+                ch4.style.opacity = ch4In * (1 - ch4Split * 0.85);
+                const leftDoor = document.getElementById('ch4-door-left');
+                const rightDoor = document.getElementById('ch4-door-right');
+                const badge = document.getElementById('ch4-badge');
+                if (leftDoor) leftDoor.style.transform = `translateX(${-ch4Split * 105}%)`;
+                if (rightDoor) rightDoor.style.transform = `translateX(${ch4Split * 105}%)`;
+                if (badge) badge.style.transform = `scale(${1 + ch4Split * 0.25})`;
+            }
+        }
+
+        function scrollToChapter(idx) {
+            stopAutoPlay();
+            const track = document.getElementById('tour-track');
+            if (!track) return;
+            const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+            const targets = [0, 0.36, 0.61, 0.85];
+            window.scrollTo({
+                top: track.offsetTop + maxScroll * (targets[idx] || 0),
+                behavior: 'smooth'
+            });
+        }
+
+        function toggleAutoPlay() {
+            if (autoPlayActive) { stopAutoPlay(); } else { startAutoPlay(); }
+        }
+
+        function startAutoPlay() {
+            autoPlayActive = true;
+            const btn = document.getElementById('autoplay-btn');
+            if (btn) btn.textContent = 'PAUSE UNFOLD';
+
+            const track = document.getElementById('tour-track');
+            const endY = track ? track.offsetTop + track.offsetHeight - window.innerHeight + 60 : 2500;
+
+            function step() {
+                if (!autoPlayActive) return;
+                window.scrollBy(0, 5.5);
+                if (window.scrollY >= endY) {
+                    stopAutoPlay();
+                    return;
+                }
+                autoPlayRaf = requestAnimationFrame(step);
+            }
+            autoPlayRaf = requestAnimationFrame(step);
+        }
+
+        function stopAutoPlay() {
+            autoPlayActive = false;
+            if (autoPlayRaf) cancelAnimationFrame(autoPlayRaf);
+            const btn = document.getElementById('autoplay-btn');
+            if (btn) btn.textContent = 'AUTO-UNFOLD';
+        }
+
+        /* ---------------------------------------------------------
+           7. DYNAMIC COMIC SPEED-LINES CANVAS
+           --------------------------------------------------------- */
+        function startTourCanvas() {
+            const canvas = document.getElementById('tour-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let angle = 0;
+
+            function resize() {
+                canvas.width = canvas.clientWidth || window.innerWidth;
+                canvas.height = canvas.clientHeight || window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function render() {
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const radius = Math.hypot(w, h);
+                const styles = getComputedStyle(document.documentElement);
+                const ray1 = styles.getPropertyValue('--canvas-ray-1').trim() || 'rgba(230,46,45,0.08)';
+                const ray2 = styles.getPropertyValue('--canvas-ray-2').trim() || 'rgba(20,20,20,0.06)';
+
+                ctx.clearRect(0, 0, w, h);
+                const rays = 24;
+                for (let i = 0; i < rays; i++) {
+                    const a0 = angle + (i / rays) * Math.PI * 2;
+                    const a1 = a0 + (Math.PI / rays) * 0.55;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, radius, a0, a1);
+                    ctx.closePath();
+                    ctx.fillStyle = i % 2 === 0 ? ray1 : ray2;
+                    ctx.fill();
+                }
+
+                angle += 0.0018;
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        /* ---------------------------------------------------------
+           8. UTILITIES (CLIPBOARD, TOAST, MENU, PRELOADER)
+           --------------------------------------------------------- */
+        function copyText(text, message) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(message || 'COPIED!');
+            } catch (e) {
+                showToast(text);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function runPreloader() {
+            const preloader = document.getElementById('preloader');
+            const bar = document.getElementById('preloader-bar');
+            const count = document.getElementById('preloader-count');
+            if (!preloader) return;
+
+            let progress = 0;
+            const timer = setInterval(() => {
+                progress = Math.min(100, progress + Math.floor(Math.random() * 20) + 12);
+                if (bar) bar.style.width = `${progress}%`;
+                if (count) count.textContent = String(progress).padStart(2, '0');
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    setTimeout(() => preloader.classList.add('is-done'), 160);
+                }
+            }, 50);
+        }
+
+        /* ---------------------------------------------------------
+           9. BOOTSTRAP ON WINDOW LOAD
+           --------------------------------------------------------- */
+        window.onload = function () {
+            initTheme();
+            renderContent();
+            initIntroVideoDetection();
+            startTourCanvas();
+            updateTourVisuals();
+            runPreloader();
+
+            window.addEventListener('scroll', updateTourVisuals, { passive: true });
+            window.addEventListener('resize', updateTourVisuals);
+
+            window.addEventListener('wheel', () => { if (autoPlayActive) stopAutoPlay(); }, { passive: true });
+            window.addEventListener('touchstart', () => { if (autoPlayActive) stopAutoPlay(); }, { passive: true });
+
+            const detailModal = document.getElementById('comic-detail-modal');
+            if (detailModal) {
+                detailModal.addEventListener('click', (e) => {
+                    if (e.target === detailModal) closeComicDetailModal();
+                });
+            }
+            const introModal = document.getElementById('intro-video-modal');
+            if (introModal) {
+                introModal.addEventListener('click', (e) => {
+                    if (e.target === introModal) closeIntroVideoModal();
+                });
+            }
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeComicDetailModal();
+                    closeIntroVideoModal();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
