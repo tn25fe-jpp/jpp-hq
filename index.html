@@ -1259,8 +1259,8 @@
                     </svg>
                 `
             },
-            { src: 'assets/posters/Avengers__The_Age_of_JPPs.jpeg', aspect: 'aspect-[4/3]' },
-            { src: 'assets/posters/GTA_inspired.jpeg', aspect: 'aspect-video' }
+            { src: 'assets/posters/Avengers__The_Age_of_JPPs.jpeg', aspect: 'aspect-[4/3]', description: 'The JPP face looms over a dark throne room as the army gathers.<br>Assemble, Payalugas: the Age of JPPs has begun.' },
+            { src: 'assets/posters/GTA_inspired.jpeg', aspect: 'aspect-video', description: 'The trio take over TCE Madurai in full game-cover style.<br>Grand TCE Adigal: the whole campus is their open world.' }
         ];
 
         // VIDEOS VAULT: Subcategories "Edits" & "Camera Recorded" (auto-labeled by filename)
@@ -1568,6 +1568,7 @@
             const stage = document.getElementById('photos-honeycomb-stage');
             const viewport = document.getElementById('photos-honeycomb-viewport');
             if (!stage || !viewport) return;
+            if (!galleryOpen()) { stage.innerHTML = lockCard(); return; }
 
             const isSmall = window.innerWidth < 640;
             let rings = 1;
@@ -1664,6 +1665,7 @@
         function renderPosters() {
             const grid = document.getElementById('posters-grid');
             if (!grid) return;
+            if (!galleryOpen()) { grid.innerHTML = lockCard(); return; }
             grid.innerHTML = POSTERS.map((poster, idx) => {
                 const label = poster.title || getFileNameLabel(poster.src);
                 const tag = poster.tag || 'OFFICIAL POSTER';
@@ -1716,6 +1718,7 @@
         function renderVideosVault() {
             const grid = document.getElementById('videos-vault-grid');
             if (!grid) return;
+            if (!galleryOpen()) { grid.innerHTML = lockCard(); return; }
 
             const filtered = activeVideoCategory === 'ALL'
                 ? VIDEOS_VAULT
@@ -2274,6 +2277,55 @@
                 }
             });
         };
+    </script>
+    <button type="button" id="bgm-btn" class="paper-btn paper-btn-yellow text-sm" style="position:fixed;right:14px;bottom:14px;z-index:40;" hidden>♪ MUSIC ON</button>
+    <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
+    <script>
+        /* GALLERY LOCK (a deterrent only: the files themselves stay public) */
+        const GALLERY_HASH = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+        function galleryOpen() {
+            try { return sessionStorage.getItem('jppGallery') === GALLERY_HASH; } catch (e) { return !!window.jppOpen; }
+        }
+        function lockCard() {
+            return `<form onsubmit="unlockGallery(event)" class="col-span-full flex flex-col items-center justify-center gap-3 p-8 h-full" style="pointer-events:auto">
+                <div class="font-comic-display text-3xl tracking-wider">JPP MEMBERS ONLY</div>
+                <input type="password" required aria-label="Gallery passcode" placeholder="Passcode" class="border-4 border-[#111] rounded px-3 py-2 font-bold text-[#111] bg-white">
+                <button type="submit" class="paper-btn paper-btn-yellow text-sm">UNLOCK</button>
+            </form>`;
+        }
+        async function unlockGallery(e) {
+            e.preventDefault();
+            const value = e.target.querySelector('input').value;
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+            const hex = Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+            if (hex !== GALLERY_HASH) { showToast('WRONG PASSCODE!'); return; }
+            window.jppOpen = true;
+            try { sessionStorage.setItem('jppGallery', hex); } catch (err) {}
+            renderPhotosCollage();
+            renderPosters();
+            renderVideosVault();
+        }
+
+        /* BACKGROUND MUSIC: starts on first tap, pauses while a video plays */
+        (function () {
+            const bgm = document.getElementById('bgm');
+            const btn = document.getElementById('bgm-btn');
+            let wanted = true;
+            bgm.volume = 0.15;
+            const videoBusy = () => !!document.querySelector('iframe[src*="youtube.com/embed"]') ||
+                Array.from(document.querySelectorAll('video')).some((v) => !v.paused && !v.muted);
+            const sync = () => {
+                if (wanted && !videoBusy() && !document.hidden) bgm.play().catch(() => {});
+                else bgm.pause();
+                btn.textContent = wanted ? '♪ MUSIC ON' : '♪ MUSIC OFF';
+            };
+            bgm.addEventListener('canplay', () => { btn.hidden = false; });
+            btn.addEventListener('click', (e) => { e.stopPropagation(); wanted = bgm.paused; sync(); });
+            document.addEventListener('click', sync);
+            document.addEventListener('keydown', sync);
+            document.addEventListener('visibilitychange', sync);
+            setInterval(() => { if (!bgm.paused || navigator.userActivation?.hasBeenActive) sync(); }, 500);
+        })();
     </script>
 </body>
 </html>
